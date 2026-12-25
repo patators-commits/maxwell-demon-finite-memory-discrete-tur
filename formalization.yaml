@@ -1,0 +1,130 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Finite-Memory Autonomous Maxwell's Demons (K = 1 vs. K = 2 Phase Transition) and Discrete-Time Markov Clock Thermodynamic Uncertainty Envelope"
+  description: >-
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    extending finite-memory resource sufficiency (Voskresenskii, doi:10.5281/zenodo.25601139,
+    Chapter 3) to stochastic thermodynamics:
+    (1) Proves the universal finite-memory second-law work extraction bound
+    E[W_n] <= n * log 2 - H(p) + log K for every K-state Crooks-consistent autonomous Maxwell's
+    demon interacting sequentially with an n-bit information tape, proves the memoryless (K = 1)
+    zero-work impossibility wall D.corr m i <= 0 on locally (1/2, 1/2) uniform pair-correlated
+    tapes, and constructs an explicit microscopically reversible 2-state (K = 2) autonomous demon
+    extracting strictly positive linear work m * log(3/2) / 9 > 0 across all horizons m; and
+    (2) Proves the universal activity-refined discrete-time entropy-production envelope
+    C.A * F(r) <= C.S (where F(r) = r * log((1 + r)/(1 - r))) across all finite reversible-support
+    stationary Markov clocks satisfying C.A * r^2 * (C.V + C.J^2) <= C.J^2, and proves exact
+    attainment and arbitrary < delta (-> 0) falsification of the continuous-time Barato-Seifert
+    TUR bound (>= 2) at every finite horizon T > 0 on the 3-state cyclic discrete-time clock.
+  authors:
+    - "Aleksei Voskresenskii"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Aleksei Voskresenskii"
+
+classification:
+  arxiv: ["cond-mat.stat-mech", "math-ph", "cs.IT"]
+  msc2020: ["82C05", "60J10", "94A17"]
+
+sources:
+  - title: "Action Sufficiency, Resource Economy, and Distributed Intelligence"
+    authors:
+      - "Aleksei Voskresenskii"
+    id: "https://doi.org/10.5281/zenodo.25601139"
+    type: "paper"
+    location: "Zenodo Monograph doi:10.5281/zenodo.25601139 (Concept DOI 10.5281/zenodo.25601138), Chapter 3"
+    relationship: "extends"
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+    note: >-
+      Extends finite-state sufficiency thresholds (K = 1 impossibility vs K = 2 phase transition)
+      and discrete-time operational cost envelopes to autonomous information engines and Markov clocks.
+  - title: "Work and information processing in a solvable model of Maxwell's demon"
+    authors:
+      - "Dibyendu Mandal"
+      - "Christopher Jarzynski"
+    id: "https://doi.org/10.1073/pnas.1204263109"
+    type: "paper"
+    location: "Proceedings of the National Academy of Sciences, Vol. 109, No. 29, pp. 11641-11645, 2012"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Foundational autonomous tape-driven Maxwell's demon framework."
+  - title: "Thermodynamic Uncertainty Relation for Biomolecular Processes"
+    authors:
+      - "Andre C. Barato"
+      - "Udo Seifert"
+    id: "https://doi.org/10.1103/PhysRevLett.114.158101"
+    type: "paper"
+    location: "Physical Review Letters, Vol. 114, 158101, 2015"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Continuous-time TUR (>= 2) whose failure and exact activity-refined envelope in discrete time are formalized here."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Complete sorry-free formalization of
+    Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition and
+    Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope using zero sorry,
+    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "gpt-6.3-astra"
+        - "gemini-4-carbon"
+        - "claude-opus-5.5"
+      framework: "Cross-Architecture Adversarial Falsification & Exact Rational Verification + Lean 4.37.1"
+      tool_setup: >-
+        Adversarial sign/reducibility falsification in exact rational arithmetic paired with complete
+        Lean 4.37.1 + Mathlib v4.37.1 proofs verified across Lean, con-ron, and NanoDa via lake comparator.
+      cost:
+        wall_time: "2 hours"
+        spend_usd: "subscription-based"
+        hardware: "Linux verification node + 64 GB burst build worker"
+      prompting_notes: >-
+        Formalized both the Crooks-sign counterexample (originalSignCounterexample) and the exact
+        supporting-secant convexity proof of F(x) = x log((1+x)/(1-x)) in x^2 for discrete-time clocks.
+  spend_usd: "subscription-based"
+  notes: >-
+    Directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704).
+
+fidelity:
+  divergences: >-
+    None: both the sequential K-state tape engine under backward-sum Crooks consistency and
+    reversible-support stationary discrete-time Markov clocks are formalized directly over Real.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Self-assessed by Aleksei Voskresenskii: audited Crooks sign direction, microscopic reversibility
+    of the 2-state demon, all-horizon variance V_T = 1 - r^2 of the 3-state cyclic clock, zero-sorry
+    status, and Challenge/Solution equivalence via lake comparator.
+
+alignment:
+  namespace: "Thermodynamics"
+  statements:
+    - source: "Finite-memory second-law work ceiling, K = 1 zero-work wall on correlated tapes, and K = 2 reversible positive-work phase transition"
+      lean: "Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition"
+      module: "Solution"
+      status: "proved"
+      note: "Proves E[W_n] <= n log 2 - H(p) + log K, D.corr m i <= 0 for K = 1, and explicit K = 2 reversible work m * log(3/2)/9 > 0."
+    - source: "Universal discrete-time Markov clock envelope C.A * F(r) <= C.S and 3-state clock falsification (< delta -> 0) of continuous-time TUR"
+      lean: "Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope"
+      module: "Solution"
+      status: "proved"
+      note: "Proves C.A * F(r) <= C.S for all stationary reversible-support Markov chains and tightness / < delta TUR product on triangle r for all T > 0."
+
+acknowledgements: >-
+  Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

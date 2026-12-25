@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition",
+    "Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
