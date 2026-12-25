@@ -35,7 +35,7 @@ sources:
     id: "https://doi.org/10.5281/zenodo.25601139"
     type: "paper"
     location: "Zenodo Monograph doi:10.5281/zenodo.25601139 (Concept DOI 10.5281/zenodo.25601138), Chapter 3"
-    relationship: "extends"
+    relationship: "adapts"
     license: "CC-BY-4.0"
     author_endorsement: "participated"
     note: >-
