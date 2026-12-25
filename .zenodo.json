@@ -1,0 +1,33 @@
+{
+  "title": "Finite-Memory Autonomous Maxwell's Demons (K = 1 vs. K = 2 Phase Transition) and Discrete-Time Markov Clock Thermodynamic Uncertainty Envelope",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) extending finite-memory resource sufficiency (Voskresenskii, doi:10.5281/zenodo.25601139, Chapter 3) to stochastic thermodynamics: (1) Proves the universal finite-memory second-law work extraction bound E[W_n] <= n * log 2 - H(p) + log K for every K-state Crooks-consistent autonomous Maxwell's demon interacting sequentially with an n-bit information tape, proves the memoryless (K = 1) zero-work impossibility wall D.corr m i <= 0 on locally (1/2, 1/2) uniform pair-correlated tapes, and constructs an explicit microscopically reversible 2-state (K = 2) autonomous demon extracting strictly positive linear work m * log(3/2) / 9 > 0 across all horizons m; and (2) Proves the universal activity-refined discrete-time entropy-production envelope C.A * F(r) <= C.S (where F(r) = r * log((1 + r)/(1 - r))) across all finite reversible-support stationary Markov clocks satisfying C.A * r^2 * (C.V + C.J^2) <= C.J^2, and proves exact attainment and arbitrary < delta (-> 0) falsification of the continuous-time Barato-Seifert TUR bound (>= 2) at every finite horizon T > 0 on the 3-state cyclic discrete-time clock.</p><p>Verified with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, accompanying <em>Action Sufficiency, Resource Economy, and Distributed Intelligence</em> (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "stochastic thermodynamics",
+    "Maxwell demon",
+    "finite memory",
+    "Thermodynamic Uncertainty Relation",
+    "Action Sufficiency Theory"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/maxwell-demon-finite-memory-discrete-tur",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
