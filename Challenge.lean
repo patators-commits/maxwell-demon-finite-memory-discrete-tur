@@ -129,15 +129,15 @@ def V := C.E (fun i k => (C.j i k - C.J)^2)
 def S := C.E (fun i k => log (C.q i k / C.q k i))
 def A := C.E (fun i k => if i = k then 0 else 1)
 
-def meanSum : ℕ → Fin n → ℝ
+def meanSum (C : Chain n) : ℕ → Fin n → ℝ
   | 0, _ => 0
   | t+1, i => ∑ k, C.P i k *
-      (C.j i k - C.J + C.meanSum t k)
+      (C.j i k - C.J + meanSum C t k)
 
-def varianceSum : ℕ → Fin n → ℝ
+def varianceSum (C : Chain n) : ℕ → Fin n → ℝ
   | 0, _ => 0
   | t+1, i => ∑ k, C.P i k *
-      (C.varianceSum t k + (C.j i k-C.J)^2 +
+      (varianceSum C t k + (C.j i k-C.J)^2 +
         2*(C.j i k-C.J)*C.meanSum t k)
 
 def VT (T : ℕ) := (∑ i, C.prob i*C.varianceSum T i) / T
@@ -152,6 +152,9 @@ end Clock
 end Thermodynamics
 
 end
+
+open Finset
+open Real (exp log)
 
 namespace Thermodynamics
 
