@@ -4,20 +4,31 @@ version: "v0.4"
 project:
   name: "Finite-Memory Autonomous Maxwell's Demons (K = 1 vs. K = 2 Phase Transition) and Discrete-Time Markov Clock Thermodynamic Uncertainty Envelope"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
-    extending finite-memory resource sufficiency (Voskresenskii, doi:10.5281/zenodo.25601139,
-    Chapter 3) to stochastic thermodynamics:
-    (1) Proves the universal finite-memory second-law work extraction bound
-    E[W_n] <= n * log 2 - H(p) + log K for every K-state Crooks-consistent autonomous Maxwell's
-    demon interacting sequentially with an n-bit information tape, proves the memoryless (K = 1)
-    zero-work impossibility wall D.corr m i <= 0 on locally (1/2, 1/2) uniform pair-correlated
-    tapes, and constructs an explicit microscopically reversible 2-state (K = 2) autonomous demon
-    extracting strictly positive linear work m * log(3/2) / 9 > 0 across all horizons m; and
-    (2) Proves the universal activity-refined discrete-time entropy-production envelope
-    C.A * F(r) <= C.S (where F(r) = r * log((1 + r)/(1 - r))) across all finite reversible-support
-    stationary Markov clocks satisfying C.A * r^2 * (C.V + C.J^2) <= C.J^2, and proves exact
-    attainment and arbitrary < delta (-> 0) falsification of the continuous-time Barato-Seifert
-    TUR bound (>= 2) at every finite horizon T > 0 on the 3-state cyclic discrete-time clock.
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry in Solution and proof
+    modules, zero native_decide) extending finite-memory resource sufficiency (Voskresenskii,
+    doi:10.5281/zenodo.25601139, Chapter 3) to stochastic thermodynamics:
+    (1) Finite-memory tape engines: for every K > 0, tape length n, and backward-sum
+    Crooks-consistent autonomous demon (forall v, sum_u M(u, v) exp(w(u, v)) <= 1), proves the
+    universal finite-horizon work extraction ceiling E[W_n] <= n * log 2 - H(p) + log K under
+    independent initial draws of the memory state mu and tape p (product weights mu(i) * p(x));
+    compared with Boyd, Mandal, and Crutchfield (2017) on asymptotic Shannon-rate harvesting of
+    environmental tape correlations, establishes in a finite-horizon non-asymptotic duplicated-pair
+    model dup m x (length 2m, locally (1/2, 1/2) uniform bits) that every memoryless (K = 1)
+    Crooks-consistent engine obeys D.corr m i <= 0 for all m, while an explicit microscopically
+    reversible 2-state (K = 2) engine achieves exact expected work
+    demon.corr m i = m * (log(3/2) / 9) for every pair count m and initial memory state i (equal
+    to 0 at m = 0 and strictly positive for all m > 0); and
+    (2) Discrete-time Markov clocks: proves the universal one-step activity-refined
+    entropy-production lower envelope C.A * F(r) <= C.S (where F(r) = r * log((1 + r)/(1 - r)))
+    across all finite reversible-support stationary Markov chains C with nonzero one-step mean
+    current C.J != 0 and parameter 0 < r < 1 satisfying C.A * r^2 * (C.V + C.J^2) <= C.J^2 (obtained
+    by conditioning the stationary edge law q(i, k) = prob(i) P(i, k) on off-diagonal jumps i != k
+    of total probability C.A, refining the exchange-fluctuation-theorem envelope of Timpanaro et al.
+    2019 by the dynamical jump activity C.A), and complements the discrete-time TUR analysis of
+    Proesmans and Van den Broeck (2017) by proving on the 3-state biased cyclic triangle clock both
+    exact one-step envelope attainment C.S = C.A * F(r) and exact all-horizon variance invariance
+    C.VT T = C.V = 1 - r^2 for every finite horizon T > 0, so the finite-horizon TUR product
+    (C.VT T / C.J^2) * C.S falls strictly below any delta > 0 as r -> 1^- uniformly for all T > 0.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -50,7 +61,23 @@ sources:
     location: "Proceedings of the National Academy of Sciences, Vol. 109, No. 29, pp. 11641-11645, 2012"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Foundational autonomous tape-driven Maxwell's demon framework."
+    note: "Foundational autonomous tape-driven Maxwell's demon framework with uncorrelated input bits."
+  - title: "Leveraging Environmental Correlations: The Thermodynamics of Requisite Variety"
+    authors:
+      - "Alexander B. Boyd"
+      - "Dibyendu Mandal"
+      - "James P. Crutchfield"
+    id: "https://doi.org/10.1007/s10955-017-1776-0"
+    type: "paper"
+    location: "Journal of Statistical Physics, Vol. 167, pp. 1555-1585, 2017"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Analyzes asymptotic Shannon-rate work extraction from correlated symbol tapes using internal
+      demon memory; in comparison, our first theorem establishes finite-horizon non-asymptotic
+      bounds under backward-sum Crooks consistency (independent initial memory/tape ceiling with
+      +log K overhead, K = 1 nonpositive work at every m on duplicated-pair tapes dup m x, and an
+      exact closed-form reversible K = 2 engine achieving work m * log(3/2)/9 for every m).
   - title: "Thermodynamic Uncertainty Relation for Biomolecular Processes"
     authors:
       - "Andre C. Barato"
@@ -60,16 +87,48 @@ sources:
     location: "Physical Review Letters, Vol. 114, 158101, 2015"
     relationship: "background"
     author_endorsement: "not-contacted"
-    note: "Continuous-time TUR (>= 2) whose failure and exact activity-refined envelope in discrete time are formalized here."
+    note: "Continuous-time TUR (>= 2) whose violation at every finite horizon T > 0 on the 3-state discrete-time cyclic clock is certified here."
+  - title: "Discrete-time thermodynamic uncertainty relation"
+    authors:
+      - "Karel Proesmans"
+      - "Christian Van den Broeck"
+    id: "https://doi.org/10.1209/0295-5075/119/20001"
+    type: "paper"
+    location: "EPL (Europhysics Letters), Vol. 119, No. 2, 20001, 2017"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Establishes that the continuous-time TUR (>= 2) fails in discrete-time Markov systems and
+      derives an exponential-entropy discrete-time TUR; our triangle-clock theorem complements this
+      by proving exact all-horizon variance invariance C.VT T = C.V = 1 - r^2 and arbitrary < delta
+      violation uniformly across every finite horizon T > 0 alongside exact attainment of C.A * F(r).
+  - title: "Thermodynamic Uncertainty Relations from Exchange Fluctuation Theorems"
+    authors:
+      - "Andre M. Timpanaro"
+      - "Giacomo Guarnieri"
+      - "John Goold"
+      - "Gabriel T. Landi"
+    id: "https://doi.org/10.1103/PhysRevLett.123.090604"
+    type: "paper"
+    location: "Physical Review Letters, Vol. 123, 090604, 2019"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Derives tight hyperbolic/logarithmic entropy-versus-current fluctuation bounds from exchange
+      fluctuation theorems; our universal one-step clock envelope refines the one-step stationary
+      bound by the off-diagonal jump activity factor C.A via conditioning the stationary edge law q
+      on off-diagonal moves (i != k) whenever C.J != 0 and 0 < r < 1.
 
 related_formalizations: []
 
 status:
   scope: >-
-    Complete sorry-free formalization of
+    Complete sorry-free proofs in Solution and MaxwellDemonDiscreteTur.* of
     Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition and
-    Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope using zero sorry,
-    zero native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope (declared with
+    deliberate sorry placeholders in Challenge.lean), verified via lake comparator using zero sorry
+    in Solution and proof modules, zero native_decide, and only standard Lean axioms
+    [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -108,23 +167,25 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed by Aleksei Voskresenskii: audited Crooks sign direction, microscopic reversibility
-    of the 2-state demon, all-horizon variance V_T = 1 - r^2 of the 3-state cyclic clock, zero-sorry
-    status, and Challenge/Solution equivalence via lake comparator.
+    Self-assessed by Aleksei Voskresenskii: audited Crooks sign direction, independent initial
+    memory/tape product law, microscopic reversibility of the 2-state demon, one-step off-diagonal
+    activity conditioning vs all-horizon variance V_T = 1 - r^2 of the 3-state cyclic clock,
+    zero-sorry status across Solution and all proof modules (Challenge.lean contains deliberate
+    sorry placeholders), and Challenge/Solution equivalence via lake comparator.
 
 alignment:
   namespace: "Thermodynamics"
   statements:
-    - source: "Finite-memory second-law work ceiling, K = 1 zero-work wall on correlated tapes, and K = 2 reversible positive-work phase transition"
+    - source: "Finite-memory second-law work ceiling under independent initial draws, K = 1 zero-work wall on duplicated-pair tapes, and K = 2 reversible work formula"
       lean: "Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition"
       module: "Solution"
       status: "proved"
-      note: "Proves E[W_n] <= n log 2 - H(p) + log K, D.corr m i <= 0 for K = 1, and explicit K = 2 reversible work m * log(3/2)/9 > 0."
-    - source: "Universal discrete-time Markov clock envelope C.A * F(r) <= C.S and 3-state clock falsification (< delta -> 0) of continuous-time TUR"
+      note: "Proves E[W_n] <= n log 2 - H(p) + log K for independent initial mu and p, D.corr m i <= 0 for K = 1, and reversible K = 2 work m * log(3/2)/9 for all m (0 at m = 0, > 0 for m > 0)."
+    - source: "One-step off-diagonal activity-refined Markov clock envelope C.A * F(r) <= C.S (0 < r < 1, C.J != 0) and 3-state clock all-horizon variance / < delta TUR bound"
       lean: "Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope"
       module: "Solution"
       status: "proved"
-      note: "Proves C.A * F(r) <= C.S for all stationary reversible-support Markov chains and tightness / < delta TUR product on triangle r for all T > 0."
+      note: "Proves one-step C.A * F(r) <= C.S when 0 < r < 1, C.J != 0, and C.A * r^2 * (C.V + C.J^2) <= C.J^2, plus C.S = C.A * F(r), C.VT T = C.V, and (C.VT T / C.J^2) * C.S < delta for all T > 0 on the 3-state triangle clock."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

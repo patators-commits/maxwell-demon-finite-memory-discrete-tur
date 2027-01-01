@@ -13,22 +13,29 @@ public import Mathlib.Data.Fin.Tuple.Basic
 
 Standalone formal verification surface establishing:
 1. **`Thermodynamics.finite_memory_maxwell_demon_second_law_and_k2_phase_transition`**:
-   - for every memory size `K > 0`, tape length `n`, and Crooks-consistent autonomous demon
-     `D : Engine K`, proves the universal finite-memory second-law work ceiling
-     `D.expected μ p ≤ n * log 2 - Engine.entropy p + log K`;
+   - for every memory size `K > 0`, tape length `n`, and backward-sum Crooks-consistent autonomous
+     demon `D : Engine K`, proves the universal finite-horizon second-law work ceiling
+     `D.expected μ p ≤ n * log 2 - Engine.entropy p + log K` under independent initial draws of
+     the memory state `μ` and tape `p` (averaged with product weights `μ i * p x`);
    - proves the memoryless zero-work wall `D.corr m i ≤ 0` for **every** `1`-state (`K = 1`)
-     Crooks-consistent engine on locally `(1/2, 1/2)` uniform duplicated pair-correlated tapes; and
+     Crooks-consistent engine on locally `(1/2, 1/2)` uniform duplicated pair-correlated tapes
+     `dup m x` at every pair count `m`; and
    - constructs an explicit microscopically reversible `2`-state (`K = 2`) autonomous demon
-     (`D.M = matrix`, `D.w u v = level u - level v`) extracting strictly positive linear work
-     `D.corr m i = m * (log (3/2) / 9) > 0` across all horizons `m` and initial memory states `i`.
+     (`D.M = matrix`, `D.w u v = level u - level v`) achieving exact expected work
+     `D.corr m i = m * (log (3/2) / 9)` for every pair count `m` and initial memory state `i`
+     (equal to `0` at `m = 0` and strictly positive for all `m > 0`, since `0 < log (3/2) / 9`).
 2. **`Thermodynamics.Clock.discrete_time_clock_tur_falsification_and_exact_envelope`**:
-   - proves the universal activity-refined discrete-time entropy-production lower envelope
-     `C.A * F r ≤ C.S` (`F r = r * (log (1 + r) - log (1 - r))`) across all finite reversible-support
-     stationary Markov clocks `C : Chain n` satisfying `C.A * r^2 * (C.V + C.J^2) ≤ C.J^2`; and
-   - proves tightness and arbitrary `< δ` (`→ 0`) violation of the continuous-time Barato--Seifert
-     Thermodynamic Uncertainty Relation (`≥ 2`) on the explicit `3`-state discrete-time cyclic clock
-     at **every** finite observation horizon `T > 0` (`C.VT T = C.V = 1 - r^2` and
-     `(C.VT T / C.J^2) * C.S < δ`).
+   - proves the universal **one-step** activity-refined discrete-time entropy-production lower
+     envelope `C.A * F r ≤ C.S` (`F r = r * (log (1 + r) - log (1 - r))`, obtained by conditioning
+     the stationary edge law `q i k = prob i * P i k` on off-diagonal jumps `i ≠ k` of total
+     probability `C.A`) across all finite reversible-support stationary Markov chains `C : Chain n`
+     with nonzero one-step mean current `C.J ≠ 0` and parameter `0 < r < 1` satisfying
+     `C.A * r^2 * (C.V + C.J^2) ≤ C.J^2`; and
+   - on the explicit `3`-state biased cyclic triangle clock, proves exact one-step envelope
+     attainment `C.S = C.A * F r` together with exact **all-horizon** time-scaled variance
+     invariance `C.VT T = C.V` (`= 1 - r^2`) and arbitrary `< δ` (`→ 0` as `r → 1⁻`) violation of
+     the continuous-time Barato--Seifert TUR lower bound (`≥ 2`) uniformly at **every** finite
+     observation horizon `T > 0` (`(C.VT T / C.J^2) * C.S < δ`).
 -/
 
 noncomputable section
@@ -158,8 +165,9 @@ open Real (exp log)
 
 namespace Thermodynamics
 
-/-- Universal finite-memory second-law ceiling, `K = 1` zero-work barrier on correlated locally
-uniform tapes, and strict `K = 2` reversible autonomous work-extraction phase transition. -/
+/-- Universal finite-memory second-law ceiling under independent initial memory and tape draws,
+`K = 1` zero-work barrier on duplicated-pair tapes, and `K = 2` reversible autonomous work formula
+`m * (log (3/2) / 9)` (`0` at `m = 0` and strictly positive for `m > 0`). -/
 theorem finite_memory_maxwell_demon_second_law_and_k2_phase_transition :
     (∀ (K n : ℕ) (D : Engine K), 0 < K → D.Crooks →
       ∀ (μ : Fin K → ℝ) (p : Tape n → ℝ),
@@ -176,9 +184,10 @@ theorem finite_memory_maxwell_demon_second_law_and_k2_phase_transition :
 
 namespace Clock
 
-/-- Universal discrete-time Markov clock fluctuation--dissipation envelope `C.A * F r ≤ C.S` and
-exact `3`-state cyclic clock falsification (`< δ` for all `δ > 0` and all horizons `T > 0`) of the
-continuous-time Barato--Seifert TUR lower bound `2`. -/
+/-- Universal one-step discrete-time Markov clock envelope `C.A * F r ≤ C.S` (for `0 < r < 1` and
+nonzero mean current `C.J ≠ 0`) and `3`-state cyclic clock exact one-step attainment, all-horizon
+variance identity `C.VT T = C.V`, and `< δ` violation of the continuous-time TUR lower bound `2`
+for all `δ > 0` and all finite horizons `T > 0`. -/
 theorem discrete_time_clock_tur_falsification_and_exact_envelope :
     (∀ (n : ℕ) (C : Chain n) (r : ℝ), 0 < r → r < 1 →
       C.A*r^2*(C.V+C.J^2) ≤ C.J^2 → C.J ≠ 0 →
